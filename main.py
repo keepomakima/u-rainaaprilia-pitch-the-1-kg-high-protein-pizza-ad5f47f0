@@ -43,12 +43,17 @@ def validate_entry(text: str) -> int:
     return 0
 
 
+def write_text_file(path: str, text: str) -> None:
+    # Write the text exactly as given (no trailing newline added).
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+
+
 def write_entry(path: str, text: str) -> None:
     directory = os.path.dirname(path)
     if directory:
         os.makedirs(directory, exist_ok=True)
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(text)
+    write_text_file(path, text)
 
 
 def main() -> int:
